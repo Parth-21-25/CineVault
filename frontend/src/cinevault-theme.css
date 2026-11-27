@@ -1,0 +1,118 @@
+/* ===== Cinevault theme (loads after Bootstrap) ===== */
+
+:root {
+  --cv-bg: #0b0d14;
+  --cv-text: #e9ecf5;
+  --cv-muted: #9aa3b8;
+  --cv-red: #e50914;
+  --cv-indigo: #6366f1;
+  --cv-sky: #0ea5e9;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--cv-bg);
+  color: var(--cv-text);
+}
+
+/* Cinematic glow background, fixed so it doesn't scroll with the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(229, 9, 20, 0.28), transparent 60%),
+    radial-gradient(800px 500px at 95% 5%, rgba(99, 102, 241, 0.30), transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, rgba(14, 165, 233, 0.18), transparent 60%);
+}
+
+/* Navbar: translucent glass over the background */
+.navbar {
+  background: rgba(11, 13, 20, 0.7) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #ff4d4d, #ff9a3c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-tagline {
+  color: var(--cv-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+/* Cards stay light so their content remains readable */
+.card {
+  background: #ffffff;
+  color: #212529;
+  border: 0;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Muted text: readable on the dark page, normal inside cards */
+.text-muted {
+  color: var(--cv-muted) !important;
+}
+
+.card .text-muted {
+  color: #6c757d !important;
+}
+
+/* Outline buttons that sit on the dark page (e.g. "Clear") */
+.btn-outline-secondary {
+  --bs-btn-color: #cbd2e3;
+  --bs-btn-border-color: #5b6378;
+  --bs-btn-hover-color: #0b0d14;
+  --bs-btn-hover-bg: #cbd2e3;
+  --bs-btn-hover-border-color: #cbd2e3;
+}
+
+/* ...but keep the normal look inside cards (e.g. "Mark as watched") */
+.card .btn-outline-secondary {
+  --bs-btn-color: #6c757d;
+  --bs-btn-border-color: #6c757d;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #6c757d;
+  --bs-btn-hover-border-color: #6c757d;
+}
+
+.btn-link {
+  color: #8ab4ff;
+}
+
+/* Dark glass cards */
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cv-text);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.card .text-muted {
+  color: var(--cv-muted) !important;
+}
+
+.card .btn-outline-secondary {
+  --bs-btn-color: #cbd2e3;
+  --bs-btn-border-color: #5b6378;
+  --bs-btn-hover-color: #0b0d14;
+  --bs-btn-hover-bg: #cbd2e3;
+  --bs-btn-hover-border-color: #cbd2e3;
+}
